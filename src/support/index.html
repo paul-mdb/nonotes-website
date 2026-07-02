@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoNotes - Assistance</title>
+  <meta name="description" content="Besoin d'aide avec NoNotes ? Contact, questions fréquentes, et liens vers la politique de confidentialité et les conditions d'utilisation." />
+  <meta property="og:title" content="NoNotes - Support" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://nonotes.seventhproof.com/support" />
+  <link rel="alternate" hreflang="fr" href="https://nonotes.seventhproof.com/support" />
+  <link rel="alternate" hreflang="en" href="https://nonotes.seventhproof.com/support" />
+  <link rel="alternate" hreflang="x-default" href="https://nonotes.seventhproof.com/support" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans antialiased">
+
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/40 via-gray-950 to-purple-900/30"></div>
+    <nav class="relative z-10 max-w-6xl mx-auto flex items-center justify-between px-6 py-6">
+      <a href="/" class="text-2xl font-bold tracking-tight text-white">No<span class="text-indigo-400">Notes</span></a>
+      <div class="flex items-center gap-3">
+        <a href="https://nonotes.seventhproof.com"
+           class="text-sm bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-1.5 rounded-lg transition"
+           data-i18n="nav_app">Try NoNotes</a>
+        <button id="lang-toggle" class="text-sm text-gray-400 hover:text-white transition border border-gray-700 rounded-md px-2.5 py-1">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <section>
+    <div class="max-w-3xl mx-auto px-6 py-16">
+      <h1 class="text-3xl font-bold mb-2" data-i18n="title">Support</h1>
+      <p class="text-gray-400 mb-10" data-i18n="intro">Need help with NoNotes? We're happy to help — email us at <a href="mailto:contact@seventhproof.com" class="text-indigo-400 hover:underline">contact@seventhproof.com</a>.</p>
+
+      <div class="flex gap-4 mb-14">
+        <a href="/privacy" class="text-sm bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 px-4 py-2 rounded-lg transition" data-i18n="link_privacy">Privacy Policy</a>
+        <a href="/terms" class="text-sm bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 px-4 py-2 rounded-lg transition" data-i18n="link_terms">Terms of Service</a>
+      </div>
+
+      <h2 class="text-xl font-semibold text-gray-200 mb-6" data-i18n="faq_title">Frequently asked questions</h2>
+      <div class="space-y-8 text-gray-400 leading-relaxed">
+        <div>
+          <h3 class="text-base font-semibold text-gray-200 mb-1.5" data-i18n="faq1_q">How do I delete my account?</h3>
+          <p data-i18n="faq1_a">In the app, go to Profile → Settings → Delete Account. You can also email us and we'll delete it for you.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-gray-200 mb-1.5" data-i18n="faq2_q">Is my data used to train AI?</h3>
+          <p data-i18n="faq2_a">No. When you use an AI feature, your content is sent to our AI providers only to generate that feature's result — never to train their models.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-gray-200 mb-1.5" data-i18n="faq3_q">Does it work offline?</h3>
+          <p data-i18n="faq3_a">Yes. Capturing and viewing your notes works offline; your content lives on your device and syncs when you're back online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-gray-800 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-gray-600" data-i18n="footer_copy">&copy; 2026 NoNotes. All rights reserved.</p>
+      <div class="flex items-center gap-6 text-sm text-gray-500">
+        <a href="/privacy" class="hover:text-white transition" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="/terms" class="hover:text-white transition" data-i18n="footer_terms">Terms of Service</a>
+        <a href="/support" class="hover:text-white transition" data-i18n="footer_support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        nav_app: "Try NoNotes",
+        title: "Support",
+        intro: 'Need help with NoNotes? We\'re happy to help — email us at <a href="mailto:contact@seventhproof.com" class="text-indigo-400 hover:underline">contact@seventhproof.com</a>.',
+        link_privacy: "Privacy Policy",
+        link_terms: "Terms of Service",
+        faq_title: "Frequently asked questions",
+        faq1_q: "How do I delete my account?",
+        faq1_a: "In the app, go to Profile → Settings → Delete Account. You can also email us and we'll delete it for you.",
+        faq2_q: "Is my data used to train AI?",
+        faq2_a: "No. When you use an AI feature, your content is sent to our AI providers only to generate that feature's result — never to train their models.",
+        faq3_q: "Does it work offline?",
+        faq3_a: "Yes. Capturing and viewing your notes works offline; your content lives on your device and syncs when you're back online.",
+        footer_copy: "&copy; 2026 NoNotes. All rights reserved.",
+        footer_privacy: "Privacy Policy",
+        footer_terms: "Terms of Service",
+        footer_support: "Support"
+      },
+      fr: {
+        nav_app: "Essayer NoNotes",
+        title: "Assistance",
+        intro: 'Besoin d\'aide avec NoNotes ? Nous sommes là pour vous — écrivez-nous à <a href="mailto:contact@seventhproof.com" class="text-indigo-400 hover:underline">contact@seventhproof.com</a>.',
+        link_privacy: "Politique de confidentialité",
+        link_terms: "Conditions d'utilisation",
+        faq_title: "Questions fréquentes",
+        faq1_q: "Comment supprimer mon compte ?",
+        faq1_a: "Dans l'application, allez dans Profil → Paramètres → Supprimer le compte. Vous pouvez aussi nous écrire et nous le supprimerons pour vous.",
+        faq2_q: "Mes données servent-elles à entraîner l'IA ?",
+        faq2_a: "Non. Lorsque vous utilisez une fonctionnalité d'IA, votre contenu est envoyé à nos fournisseurs d'IA uniquement pour générer le résultat de cette fonctionnalité — jamais pour entraîner leurs modèles.",
+        faq3_q: "L'application fonctionne-t-elle hors ligne ?",
+        faq3_a: "Oui. La capture et la consultation de vos notes fonctionnent hors ligne ; votre contenu reste sur votre appareil et se synchronise dès que vous êtes de nouveau en ligne.",
+        footer_copy: "&copy; 2026 NoNotes. Tous droits réservés.",
+        footer_privacy: "Politique de confidentialité",
+        footer_terms: "Conditions d'utilisation",
+        footer_support: "Assistance"
+      }
+    };
+
+    let currentLang = localStorage.getItem("lang") || "fr";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("lang", lang);
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) el.innerHTML = translations[lang][key];
+      });
+
+      document.title = lang === "fr" ? "NoNotes - Assistance" : "NoNotes - Support";
+      document.getElementById("lang-toggle").textContent = lang === "fr" ? "EN" : "FR";
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      applyLang(currentLang === "fr" ? "en" : "fr");
+    });
+
+    applyLang(currentLang);
+  </script>
+
+</body>
+</html>

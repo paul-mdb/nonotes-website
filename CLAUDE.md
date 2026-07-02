@@ -60,23 +60,49 @@ Your typical loop:
 #  CURRENT PROJECT STATE
 *(Claude, you must update this section continuously as the project evolves. Keep it concise but comprehensive).*
 
-**Project Description:** Static landing page for NoNotes, a mobile note-taking app. Serves as the public-facing website with app info and a privacy policy.
+**Project Description:** Static landing page for NoNotes, a mobile+web capture app launching on the Apple App Store. Serves as the public-facing website with app info, privacy policy, terms of service, and support page.
 
 **Tech Stack:**
-- HTML + Tailwind CSS (via CDN) with JavaScript i18n (EN/FR)
-- Nginx Alpine (Docker)
+- HTML + Tailwind CSS (via CDN) with JavaScript i18n (FR primary / EN toggle)
+- Nginx Alpine (Docker), custom `nginx.conf` (try_files-based routing)
 - GitHub Actions CI/CD
 
 **Completed Features:**
-- Single-page landing with Hero, Features, and Privacy Policy sections
+- Single-page landing repositioned around "Capture everything. File nothing." /
+  "Capturez tout. Ne classez rien." — hero includes 3 proof points (offline-first,
+  AI asks before it acts, voice memos transcribed-not-stored)
+- Three stable-URL legal pages at `/privacy`, `/terms`, `/support`
+  (`src/privacy/index.html`, `src/terms/index.html`, `src/support/index.html`),
+  each bilingual FR/EN via the same toggle mechanism as the homepage
+- Privacy policy covers GDPR bases, AI processing disclosure (Anthropic/OpenAI via
+  our infra, not used for training), PostHog EU analytics, retention/deletion,
+  user rights, CNIL complaint route
+- Terms cover beta disclaimer, content ownership, AI-output disclaimer, governing
+  law (France)
+- Custom `nginx.conf` (COPY'd to `/etc/nginx/conf.d/default.conf` in Dockerfile)
+  using `try_files $uri $uri/index.html $uri/ =404;` — needed because nginx's
+  default directory-redirect (`/privacy` -> 301 -> `/privacy/`) builds the
+  Location header from the internal listen port, which breaks under port-mapped
+  dev (8080) and reverse-proxied prod (NPM) setups. Verified via dev container:
+  all four routes return 200 with no redirect.
+- Footer (all pages) links to /privacy, /terms, /support
 - Responsive design (mobile-first with Tailwind)
-- Lightweight Dockerfile (nginx:alpine)
 - Dev compose (port 8080) and prod compose (proxy_network, no host ports)
-- CI/CD pipeline (test + deploy jobs)
-- Bilingual support (English/French) with language switcher
-- Dual CTA buttons (Try NoNotes + Get in Touch)
-- SEO meta tags, Open Graph, and Twitter Card tags
+- CI/CD pipeline (test + deploy jobs) — `nginx -t` and index.html existence
+  checks still pass with the new nginx.conf
+- SEO meta tags, Open Graph, Twitter Card tags, self-referencing hreflang
+  (fr/en/x-default) — note: since language is a client-side toggle on one URL
+  rather than separate localized URLs, hreflang here is only weakly meaningful;
+  true per-language URLs would be a bigger change if stronger French-market SEO
+  is wanted later.
+
+**Legal identity (filled in, no longer placeholders):**
+- Controller / owner: Paul Meddeb
+- Support/privacy contact: contact@seventhproof.com
+- Hosting provider: OVHcloud
 
 **Next Steps / TODO:**
-- User review of HTML via Puppeteer/port forwarding
+- User review of pages via Puppeteer/port forwarding
 - Set up Nginx Proxy Manager upstream for nonotes_website container
+- Confirm PostHog integration ships before/alongside this copy (policy states it
+  as already covered)
