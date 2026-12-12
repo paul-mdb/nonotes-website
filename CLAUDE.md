@@ -15,12 +15,13 @@ Directory structure:
 
 ## 2. Development vs Production
 Projects must provide two Docker Compose configurations:
-- `docker-compose.dev.yml`: Used during development. Supports hot reload via bind mounts (`./src:/app/src`) and may expose ports to the host for testing.
+- `docker-compose.dev.yml`: Used during development. Supports hot reload via bind mounts (`./src:/app/src`) and may expose ports to the host's localhost only (`"127.0.0.1:PORT:PORT"`), never on all interfaces (see Reverse Proxy & Networking).
 - `docker-compose.yml`: Production configuration. NO source-code bind mounts. Containers must connect to the existing external network named `proxy_network`.
 
 ## 3. Reverse Proxy & Networking
 - Production traffic is handled by Nginx Proxy Manager.
 - Production containers MUST connect to `proxy_network`, expose services internally only, and NEVER publish ports directly to the host (e.g., no `ports: -"8000:80"` in prod).
+- **Dev ports bind to localhost only:** `"127.0.0.1:5173:5173"`, never `"5173:5173"`. Docker-published ports bypass ufw, so a bare `"5173:5173"` puts the dev server on the internet. In 2026-12 an exposed Vite dev server on this VPS was infected by a worm (crypto miner + port scanner) and OVH put the whole VPS in rescue mode. Reach dev servers through `localhost` on the VPS or an SSH tunnel (`ssh -L 5173:localhost:5173 ...`). Never route a dev server (Vite, a `--reload` API, a dev DB) through Nginx Proxy Manager, and never use default passwords (`change-me`, `postgres`), even in dev.
 
 ## 4. Secrets & Data Persistence
 - Sensitive values must never be hardcoded. Use `.env` and `.env.example`.
